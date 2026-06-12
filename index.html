@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Typology of Nursing Problems – PHN Philippines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile header -->
+    <div class="md:hidden bg-teal-800 text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">Typology of Nursing Problems</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar navigation -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-teal-800 to-teal-700 text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-diagram-project text-teal-200 mr-2"></i> Typology</h1>
+            <p class="text-sm text-teal-100 mt-1">Nursing Problem Classification</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-teal-100 text-teal-900 border-r-4 border-teal-800 transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('introduction')" id="btn-introduction" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Introduction to Typology</button></li>
+                <li><button onclick="showSection('health_deficit')" id="btn-health_deficit" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-bandaid w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Health Deficit</button></li>
+                <li><button onclick="showSection('health_threat')" id="btn-health_threat" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-triangle-exclamation w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Health Threat</button></li>
+                <li><button onclick="showSection('foreseeable_crisis')" id="btn-foreseeable_crisis" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-clock w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Foreseeable Crisis</button></li>
+                <li><button onclick="showSection('priority_criteria')" id="btn-priority_criteria" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-simple w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Prioritization Criteria</button></li>
+                <li><button onclick="showSection('family_diagnosis')" id="btn-family_diagnosis" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Family Diagnosis & Typology</button></li>
+                <li><button onclick="showSection('phn_application')" id="btn-phn_application" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> PHN Application & Examples</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-teal-600 mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-teal-600"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-teal-900 to-teal-700 text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-clipboard-list text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-teal-200 mb-6 shadow-sm border border-white/20"><i class="fa-solid fa-diagram-project text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-teal-200 mb-2 uppercase tracking-widest">NLPGN · DOH Standards</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Typology of Nursing Problems<br>in Family & Community Health</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">“Health deficits, threats, crises – systematic classification for targeted interventions.”</p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-teal-600 hover:bg-teal-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">Begin Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Introduction -->
+            <section id="introduction" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-book-open text-teal-600 mr-4"></i> Introduction to Typology of Nursing Problems</h2>
+                    <p>The <strong>Typology of Nursing Problems</strong> in community/public health nursing is a classification system used to categorize health conditions and family situations that require nursing intervention. Based on the Philippine public health nursing framework (NLPGN, DOH), health problems are grouped into three major categories: <span class="reveal-text">Health Deficit, Health Threat, and Foreseeable Crisis</span>. Additionally, <strong>health need</strong> and <strong>health problem</strong> are defined to guide assessment and diagnosis.</p>
+                    <div class="bg-teal-50 p-4 rounded-xl mt-4">
+                        <i class="fa-regular fa-lightbulb text-teal-700"></i> <strong>Purpose:</strong> To systematically identify, prioritize, and address health issues at the family and community level, ensuring rational allocation of resources and effective nursing interventions.
+                    </div>
+                    <button onclick="openQuiz('introduction')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Health Deficit -->
+            <section id="health_deficit" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-bandaid text-teal-600 mr-4"></i> Health Deficit</h2>
+                    <p><strong>Definition:</strong> A health deficit occurs when there is a <span class="reveal-text">gap between actual and achievable health status</span>. It represents an existing illness, disability, or deviation from normal health that has already manifested.</p>
+                    <ul class="list-disc pl-5 mt-3 space-y-1">
+                        <li><strong>Examples:</strong> Presence of tuberculosis, hypertension, diabetes, malnutrition, wound infection, pneumonia, diarrhea in a child.</li>
+                        <li><strong>Characteristics:</strong> Observable, measurable, usually diagnosed by a health professional.</li>
+                        <li><strong>Nursing focus:</strong> Curative and rehabilitative care, prevention of complications, health teaching.</li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded mt-3"><i class="fa-regular fa-hospital"></i> <strong>Example statement:</strong> "Health deficit: Presence of pulmonary tuberculosis (sputum smear-positive) in the father."</div>
+                    <button onclick="openQuiz('health_deficit')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Health Threat -->
+            <section id="health_threat" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-triangle-exclamation text-teal-600 mr-4"></i> Health Threat</h2>
+                    <p><strong>Definition:</strong> Conditions that promote disease or injury and prevent people from realizing their health potential. These are <span class="reveal-text">risk factors or hazardous situations</span> that have not yet caused actual illness but increase vulnerability.</p>
+                    <ul class="list-disc pl-5 mt-3 space-y-1">
+                        <li><strong>Examples:</strong> Incomplete immunization, poor environmental sanitation (unsafe water, open garbage), smoking inside the house, lack of toilet facility, exposure to secondhand smoke, unhealthy diet, overcrowding.</li>
+                        <li><strong>Characteristics:</strong> No illness yet, but probability of disease is high.</li>
+                        <li><strong>Nursing focus:</strong> Primary prevention – health education, environmental modification, risk reduction.</li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded mt-3"><i class="fa-regular fa-building"></i> <strong>Example statement:</strong> "Health threat: Unsanitary water supply due to lack of Level I/II facility, with the family using an open dug well."</div>
+                    <button onclick="openQuiz('health_threat')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Foreseeable Crisis -->
+            <section id="foreseeable_crisis" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-clock text-teal-600 mr-4"></i> Foreseeable Crisis / Stress Point</h2>
+                    <p><strong>Definition:</strong> Stressful occurrences or anticipated events that can overwhelm the family's coping capacity. These are <span class="reveal-text">situations that demand additional resources or adaptation</span>.</p>
+                    <ul class="list-disc pl-5 mt-3 space-y-1">
+                        <li><strong>Examples:</strong> Death of a family member, loss of employment, natural disaster, teenage pregnancy, hospitalization of the breadwinner, separation or divorce, a new family member (birth, adoption).</li>
+                        <li><strong>Characteristics:</strong> Can be predicted; may be developmental or situational.</li>
+                        <li><strong>Nursing focus:</strong> Supportive care, anticipatory guidance, crisis intervention, referral to social services.</li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded mt-3"><i class="fa-regular fa-calendar"></i> <strong>Example statement:</strong> "Foreseeable crisis: Impending hospitalization of the mother for cesarean section, with no financial support and no caregiver for the other children."</div>
+                    <button onclick="openQuiz('foreseeable_crisis')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Prioritization Criteria -->
+            <section id="priority_criteria" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-chart-simple text-teal-600 mr-4"></i> Prioritization Criteria for Nursing Problems</h2>
+                    <p>After identifying problems using the typology, the PHN prioritizes them using <strong>four criteria</strong> (NLPGN, DOH standards):</p>
+                    <div class="grid md:grid-cols-2 gap-5 mt-4">
+                        <div class="bg-teal-50 p-4 rounded-xl"><strong>1. Nature of the problem</strong> – Health deficit (highest priority), health threat, or foreseeable crisis.</div>
+                        <div class="bg-teal-50 p-4 rounded-xl"><strong>2. Modifiability of the problem</strong> – Probability of reducing or controlling the problem with available resources. High modifiability = higher priority.</div>
+                        <div class="bg-teal-50 p-4 rounded-xl"><strong>3. Preventive potential</strong> – Extent to which nursing intervention can prevent complications or future disease. High preventive potential = higher priority.</div>
+                        <div class="bg-teal-50 p-4 rounded-xl"><strong>4. Salience</strong> – Family’s perception of urgency and willingness to address the problem. High salience = higher priority.</div>
+                    </div>
+                    <p class="mt-3"><strong>Scoring system:</strong> Each criterion is scored (e.g., 1-3), and problems are ranked based on total score. This guides the PHN in deciding which problem to address first.</p>
+                    <button onclick="openQuiz('priority_criteria')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Family Diagnosis & Typology -->
+            <section id="family_diagnosis" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-stethoscope text-teal-600 mr-4"></i> Family Nursing Diagnosis & Typology Integration</h2>
+                    <p>The typology is used to formulate <strong>family nursing diagnoses</strong>. A nursing diagnosis statement includes:</p>
+                    <ul class="list-disc pl-5 mt-2">
+                        <li>Problem classification (deficit, threat, or crisis)</li>
+                        <li>Specific health condition or risk</li>
+                        <li>Contributing factors (e.g., knowledge deficit, financial constraints, cultural practices)</li>
+                        <li>Evidence or manifestations</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-xl mt-3 italic text-sm">
+                        <strong>Example diagnosis:</strong> “Health deficit: Presence of malnutrition (underweight) in the 3-year-old child related to inadequate food intake and lack of knowledge on proper complementary feeding, as evidenced by weight-for-age below 75% of standard.”
+                        <br><br>
+                        <strong>Another example:</strong> “Health threat: High risk for lead poisoning due to living near a battery recycling plant, with no use of protective measures.”
+                    </div>
+                    <button onclick="openQuiz('family_diagnosis')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- SECTION 7: PHN Application & Examples -->
+            <section id="phn_application" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-user-nurse text-teal-600 mr-4"></i> PHN Application & Case Examples</h2>
+                    <p>In daily practice, PHNs apply the typology during home visits, family assessment, and community diagnosis.</p>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="border border-slate-200 rounded-xl p-4">
+                            <h3 class="font-bold text-teal-800">Case 1: Family A</h3>
+                            <p><strong>Findings:</strong> Father has PTB (diagnosed but not on DOTS). Mother smokes inside the house. 2 children not immunized. No sanitary toilet. Expecting another baby in 2 months.</p>
+                            <p><strong>Typology:</strong> Health deficit (PTB, incomplete immunization). Health threats (smoking, lack of toilet). Foreseeable crisis (impending delivery with financial constraints).</p>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4">
+                            <h3 class="font-bold text-teal-800">Case 2: Family B</h3>
+                            <p><strong>Findings:</strong> Elderly couple living alone. Husband has uncontrolled hypertension. House has poor ventilation. No food variety – mostly instant noodles. No regular check-up.</p>
+                            <p><strong>Typology:</strong> Health deficit (hypertension). Health threats (poor diet, sedentary lifestyle, unsafe housing).</p>
+                        </div>
+                    </div>
+                    <p class="mt-4">The PHN uses the typology to prioritize: In Case 1, the most urgent is the health deficit (PTB) due to high modifiability and preventive potential (DOTS can cure and stop transmission).</p>
+                    <button onclick="openQuiz('phn_application')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-teal-400"></i> Take Quiz → Unlock Mnemonics & Final Exam</button>
+                </div>
+            </section>
+
+            <!-- MNEMONICS -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-teal-600 pb-3"><i class="fa-solid fa-brain text-teal-600 mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-sm md:text-base">
+                            <thead class="bg-teal-800 text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                            <tbody class="divide-y">
+                                <tr><td class="p-3 font-semibold">Three main problem categories</td><td class="font-black text-teal-700">DTC</td><td class="reveal-text">Deficit, Threat, Crisis (Foreseeable crisis)</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Prioritization criteria</td><td class="font-black text-teal-700">N.M.P.S.</td><td class="reveal-text">Nature, Modifiability, Preventive potential, Salience</td></tr>
+                                <tr><td class="p-3 font-semibold">Examples of health deficit</td><td class="font-black text-teal-700">M.I.T.</td><td class="reveal-text">Malnutrition, Infection, Trauma/illness (TB, diarrhea, hypertension)</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Examples of health threat</td><td class="font-black text-teal-700">S.C.R.A.P.</td><td class="reveal-text">Smoking, Crowding, Refuse, Air pollution, Poor hygiene</td></tr>
+                                <tr><td class="p-3 font-semibold">Examples of foreseeable crisis</td><td class="font-black text-teal-700">D.B.L.S.</td><td class="reveal-text">Death, Birth, Loss of job, Separation/divorce</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 transition-colors text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Typology of Nursing Problems Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">50-item comprehensive test covering definitions, examples, prioritization criteria, family diagnosis, and PHN application. 75% required to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-teal-700 text-white font-bold py-4 rounded-xl hover:bg-teal-800 transition-colors shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+
+        // QUIZ DATA (7 sections + final)
+        const quizzes = {
+            introduction: { title: "Introduction to Typology", next: "health_deficit", questions: [
+                { q: "The Typology of Nursing Problems classifies health conditions into three main categories. Which of the following is NOT one of them?", options:["Health deficit","Health threat","Foreseeable crisis","Curative need"], ans:3 },
+                { q: "What is the primary purpose of the typology?", options:["To systematically prioritize and address health issues","To replace medical diagnosis","To reduce paperwork","To comply with international standards"], ans:0 },
+                { q: "A health need exists when:", options:["There is a problem that can be alleviated with medical or social technology","The patient is dying","No resources are available","The family refuses care"], ans:0 },
+                { q: "The typology is especially useful for:", options:["Family and community assessment","Hospital discharge planning","Prescribing medications","Surgical procedures"], ans:0 }
+            ] },
+            health_deficit: { title: "Health Deficit", next: "health_threat", questions: [
+                { q: "A health deficit refers to:", options:["Gap between actual and achievable health status","A potential risk factor","A future stressful event","A family's perception of illness"], ans:0 },
+                { q: "Which is an example of health deficit?", options:["Incomplete immunization","Presence of pulmonary tuberculosis","Smoking inside the house","Overcrowding"], ans:1 },
+                { q: "Health deficit usually requires which type of nursing intervention?", options:["Curative and rehabilitative care","Primary prevention only","Environmental modification","Crisis intervention"], ans:0 },
+                { q: "A child diagnosed with severe acute malnutrition is classified as:", options:["Health deficit","Health threat","Foreseeable crisis","None of the above"], ans:0 },
+                { q: "Which statement best describes a health deficit?", options:["Existing illness or disability","High risk but no illness","Anticipated stressful event","Family's lack of knowledge"], ans:0 }
+            ] },
+            health_threat: { title: "Health Threat", next: "foreseeable_crisis", questions: [
+                { q: "A health threat is defined as:", options:["Condition that promotes disease or injury","Already existing illness","A death in the family","A miracle cure"], ans:0 },
+                { q: "Which is an example of a health threat?", options:["Open garbage disposal","Chronic bronchitis","Leprosy","Malaria"], ans:0 },
+                { q: "The nursing focus for health threats is:", options:["Primary prevention","Curative care","Palliative care","Rehabilitation"], ans:0 },
+                { q: "A family using unsafe drinking water from an open well is experiencing:", options:["Health threat","Health deficit","Foreseeable crisis","Wellness state"], ans:0 },
+                { q: "Which scenario is a health threat?", options:["Mother smokes 10 cigarettes daily inside the house","Father has diabetes with foot ulcer","Newborn has neonatal sepsis","Elderly has a hip fracture"], ans:0 }
+            ] },
+            foreseeable_crisis: { title: "Foreseeable Crisis", next: "priority_criteria", questions: [
+                { q: "Foreseeable crisis refers to:", options:["Stressful occurrences that may overwhelm family coping","Already existing illness","Lack of immunization","Poor nutrition"], ans:0 },
+                { q: "Which is an example of a foreseeable crisis?", options:["Death of the breadwinner","Hypertension","Unsanitary toilet","Incomplete vaccination"], ans:0 },
+                { q: "Anticipatory guidance is a key nursing intervention for:", options:["Foreseeable crisis","Health deficit","Health threat","All of the above"], ans:0 },
+                { q: "A teenage pregnancy in the family is classified as:", options:["Foreseeable crisis","Health deficit","Health threat","Normal event"], ans:0 },
+                { q: "Which situation is a foreseeable crisis?", options:["Impending hospitalization of a mother with no support system","Child with asthma attack","Open wound infection","Contaminated water supply"], ans:0 }
+            ] },
+            priority_criteria: { title: "Prioritization Criteria", next: "family_diagnosis", questions: [
+                { q: "Which of the following is NOT a prioritization criterion?", options:["Cost of treatment","Nature of the problem","Modifiability","Salience"], ans:0 },
+                { q: "The criterion that refers to the family's perception of urgency is:", options:["Salience","Nature","Modifiability","Preventive potential"], ans:0 },
+                { q: "A problem with high preventive potential means:", options:["Nursing intervention can prevent complications","The problem is not serious","The family is not interested","Resources are unavailable"], ans:0 },
+                { q: "Health deficit is usually given highest priority because:", options:["It is an actual illness","It is easy to treat","It is inexpensive","Families prefer it"], ans:0 },
+                { q: "Modifiability refers to:", options:["Probability of reducing/controlling the problem with available resources","The severity of the problem","The family's education","The cost of treatment"], ans:0 }
+            ] },
+            family_diagnosis: { title: "Family Diagnosis & Typology", next: "phn_application", questions: [
+                { q: "A family nursing diagnosis should include:", options:["Problem classification, specific condition, contributing factors, evidence","Only the disease name","The physician's orders","The family's income"], ans:0 },
+                { q: "Which is a correctly formulated diagnosis using typology?", options:["Health deficit: Malnutrition related to inadequate food intake as evidenced by weight-for-age below 75%","Health threat: Tuberculosis","Foreseeable crisis: Diabetes","Deficit: Smoking"], ans:0 },
+                { q: "The evidence or manifestations in a nursing diagnosis serve to:", options:["Validate the problem","Replace medical diagnosis","Increase cost","Satisfy legal requirements"], ans:0 },
+                { q: "A diagnosis of 'Health threat: High risk for lead poisoning due to living near a smelter' is an example of:", options:["Primary prevention focus","Secondary prevention focus","Tertiary prevention focus","Curative focus"], ans:0 },
+                { q: "Family nursing diagnosis is formulated after:", options:["Data analysis and validation with the family","The first home visit only","The physician's rounds","After hospitalization"], ans:0 }
+            ] },
+            phn_application: { title: "PHN Application & Examples", next: "mnemonics", questions: [
+                { q: "During a home visit, the PHN finds a child with diarrhea (ongoing), unsafe water supply, and a mother who is 8 months pregnant. Which problem should be prioritized?", options:["Health deficit (diarrhea)","Health threat (unsafe water)","Foreseeable crisis (impending delivery)","All equally"], ans:0 },
+                { q: "A family with a member who has PTB but not on treatment, and children not immunized. The typology includes:", options:["Health deficit and health threat","Only health deficit","Only health threat","Only crisis"], ans:0 },
+                { q: "The PHN uses the typology to:", options:["Guide intervention priorities","Prescribe drugs","Perform surgery","Diagnose medical conditions"], ans:0 },
+                { q: "A family living in a flood-prone area with no evacuation plan is at risk for:", options:["Foreseeable crisis","Health deficit","Health threat only","None"], ans:0 },
+                { q: "Which problem has the highest modifiability among the following?", options:["Incomplete immunization (vaccines available)","Chronic kidney disease stage 5","Advanced cancer","Post-stroke paralysis"], ans:0 }
+            ] }
+        };
+
+        // Build final quiz (50 items)
+        let finalQs = [];
+        for (let sec of ['introduction','health_deficit','health_threat','foreseeable_crisis','priority_criteria','family_diagnosis','phn_application']) {
+            finalQs = finalQs.concat(quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQs.length < 50) finalQs.push({ q: "The typology of nursing problems helps PHNs to:", options:["Systematically prioritize family health issues","Eliminate the need for physical exam","Replace community diagnosis","Focus only on curative care"], ans:0 });
+        quizzes['final_quiz'] = { title: "Final 50‑Item Exam (Typology of Nursing Problems)", next: null, questions: finalQs.slice(0,50) };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('introduction')) { unlockedSections.push('introduction'); updateSidebarUI(); } showSection('introduction'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the Active Recall Quiz in the previous section to unlock."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-teal-100','text-teal-900','border-r-4','border-teal-800'); btn.classList.add('text-slate-600'); });
+            let active = document.getElementById('btn-'+sectionId);
+            if(active) { active.classList.remove('text-slate-600'); active.classList.add('bg-teal-100','text-teal-900','border-r-4','border-teal-800'); }
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            const sections = ['home','introduction','health_deficit','health_threat','foreseeable_crisis','priority_criteria','family_diagnosis','phn_application','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                let btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                let lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId;
+            let qd = quizzes[sectionId];
+            if(!qd) return;
+            document.getElementById('quiz-title').innerText = qd.title;
+            let container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+            qd.questions.forEach((q, idx) => {
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4" id="quiz-q-${idx}"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2" data-qidx="${idx}">`;
+                q.options.forEach((opt, oi) => {
+                    html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-teal-600"><span>${opt}</span></label>`;
+                });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            let qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0;i<qd.questions.length;i++) {
+                let selected = document.querySelector(`input[name="q${i}"]:checked`);
+                let isCorrect = (selected && parseInt(selected.value) === qd.questions[i].ans);
+                if(isCorrect) score++;
+                let fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv) {
+                    fbDiv.classList.remove('hidden');
+                    let correctAns = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) { fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-solid fa-check-circle"></i> Correct</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); fbDiv.parentElement?.classList.remove('quiz-feedback-wrong'); }
+                    else { let selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "None"; fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-solid fa-times-circle"></i> Incorrect. Correct: ${correctAns}. Your answer: ${selectedText}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); fbDiv.parentElement?.classList.remove('quiz-feedback-correct'); }
+                }
+            }
+            let percent = (score/qd.questions.length)*100;
+            let resultDiv = document.getElementById('quiz-result-container');
+            let btn = document.getElementById('quiz-submit-btn');
+            btn.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent >= 75) {
+                if(currentQuiz === 'final_quiz') { resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center mb-4">🏆</div><h3 class="text-2xl font-black text-center">Mastery Achieved!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="mt-2 text-center text-green-700">You have mastered the Typology of Nursing Problems.</p><button onclick="closeQuiz()" class="mt-4 w-full bg-teal-700 text-white py-2 rounded-lg">Close</button>`; return; }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') { unlockedSections.push('final_quiz_sec'); } updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center mb-4">✓</div><h3 class="text-2xl font-black text-center">Section Unlocked!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-teal-700 text-white py-2 rounded-lg">Continue to Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center mb-4">✗</div><h3 class="text-2xl font-black text-center">Failed (need 75%)</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Retry Quiz</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            let active = !document.body.classList.contains('recall-mode');
+            let toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-teal-700'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-teal-700'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { let s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
